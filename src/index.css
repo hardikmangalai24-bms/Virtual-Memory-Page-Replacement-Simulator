@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   CLEAN DARK TERMINAL — Design System
+   VM Simulator | Virtual Memory OS Visualizer
+═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Backgrounds — deep but not void */
+  --bg-0: #0b0f17;
+  --bg-1: #0f1520;
+  --bg-2: #131c2a;
+  --bg-3: #182234;
+  --bg-4: #1e2a3d;
+
+  /* Accent system — muted, not neon */
+  --accent:  #4db8d4;
+  --accent2: #9b6bbf;
+  --accent3: #4ade80;
+  --accent-glow: rgba(77, 184, 212, 0.08);
+
+  /* Simulation states */
+  --hit:      #4ade80;
+  --fault:    #f87171;
+  --replaced: #fbbf24;
+
+  /* Typography */
+  --text-1: #dde8ef;
+  --text-2: #7090a8;
+  --text-3: #3a5470;
+
+  /* Borders */
+  --border: #1e3048;
+  --border-bright: #2a4060;
+  --border-glow: rgba(77, 184, 212, 0.25);
+
+  /* Fonts */
+  --font-sans: 'Oxanium', system-ui, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, monospace;
+
+  /* Depth shadows — subtle, no blooming */
+  --shadow-card: 0 2px 12px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.02) inset;
+  --shadow-glow-cyan: 0 0 8px rgba(77,184,212,0.1);
+  --shadow-glow-green: 0 0 8px rgba(74,222,128,0.1);
+  --shadow-glow-red: 0 0 8px rgba(248,113,113,0.1);
+}
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg-0);
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+/* Subtle noise grain — very faint */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.012;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Root — very subtle dot grid */
+#root {
+  height: 100%;
+  width: 100%;
+  background-image: radial-gradient(circle, rgba(77,184,212,0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-color: var(--bg-0);
+}
+
+/* ── Custom Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(77, 184, 212, 0.35);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(77, 184, 212, 0.55);
+}
+
+/* ── Keyframe Animations ──────────────────────────────────── */
+
+@keyframes logo-pulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(77,184,212,0.15); }
+  50%       { box-shadow: 0 0 10px rgba(77,184,212,0.3); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes scan {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100vw); }
+}
+
+@keyframes data-flow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes ring-expand {
+  0%   { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes fault-shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-3px); }
+  40%       { transform: translateX(3px); }
+  60%       { transform: translateX(-2px); }
+  80%       { transform: translateX(2px); }
+}
+
+@keyframes status-dot-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes thrash-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 4px rgba(248,113,113,0.3); }
+  50%       { opacity: 0.6; box-shadow: 0 0 12px rgba(248,113,113,0.5); }
+}
+
+/* ── Thrashing Alert ──────────────────────────────────────── */
+.thrashing-alert {
+  animation: thrash-pulse 1.4s ease-in-out infinite;
+}
+
+/* ── Status Dot ───────────────────────────────────────────── */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent3);
+  animation: status-dot-pulse 2s ease-in-out infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ── Cursor Blink ─────────────────────────────────────────── */
+.cursor-blink {
+  display: inline-block;
+  animation: blink 1.2s step-start infinite;
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+/* ── Frame Cell Ring Effect ───────────────────────────────── */
+.frame-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 10px;
+  border: 2px solid currentColor;
+  animation: ring-expand 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+/* ── Input focus styles ───────────────────────────────────── */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(77, 184, 212, 0.15);
+  border-color: var(--accent) !important;
+}
+
+/* ── Number input arrows hide ─────────────────────────────── */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
